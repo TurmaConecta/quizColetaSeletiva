@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COLETA SELETIVA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section id="QuizArea">
+    <!-- TELA INICIAL -->
+    <div id="telaInicial">
+
+        <h1>Quiz: Coleta Seletiva</h1>
+
+        <p>Quiz elaborado pelos alunos do Conecta: Marcos, João, Náthaly, Pedro e Raiane</p>
+
+        <button onclick="iniciarQuiz()">
+            Iniciar Quiz
+        </button>
+
+    </div>
+
+    <!-- QUIZ -->
+    <div id="telaQuiz" style="display:none;">
+
+        <div id="QuadroQuiz">
+
+            <div id="contadorPergunta">
+                Pergunta 1 de 10
+            </div>
+
+            <div id="cronometro">
+                Tempo: 0s
+            </div>
+
+        </div>
+
+        <div id="barraContainer">
+            <div id="barraProgresso"></div>
+        </div>
+        <h2 id="pergunta"></h2>
+
+        <div id="alternativas"></div>
+
+    </div>
+
+    <!-- TELA FINAL -->
+    <div id="telaFinal" style="display:none;">
+
+        <h1>Quiz Finalizado!</h1>
+
+        <p id="resultado"></p>
+
+        <div id="relatorioErros"></div>
+
+        <button onclick="reiniciarQuiz()">
+            Jogar Novamente
+        </button>
+
+    </div>
+    </section>
+
+<section id="estudos">
+
+    <h1>📚 Central de Estudos</h1>
+
+    <p id="subtitulo">
+        Role os conteúdos abaixo para aprender mais sobre os temas do quiz.
+    </p>
+
+    <div class="carrossel">
+
+        <div class="card" onclick="mostrarConteudo(0)">
+            Coleta Seletiva
+        </div>
+
+	<div class="card" onclick="mostrarConteudo(1)">
+            Lixeira Azul
+        </div>
+    <div class="carrossel">
+
+        <div class="card" onclick="mostrarConteudo(2)">
+            Lixeira Verde
+        </div>
+
+	<div class="card" onclick="mostrarConteudo(3)">
+            Lixeira Vermelha
+        </div>
+    <div class="card" onclick="mostrarConteudo(4)">
+            Lixeira Amarela
+        </div>
+
+	<div class="card" onclick="mostrarConteudo(5)">
+            Materiais Recicláveis
+        </div>
+    <div class="carrossel">
+
+        <div class="card" onclick="mostrarConteudo(6)">
+            Benefícios da Reciclagem
+        </div>
+
+	<div class="card" onclick="mostrarConteudo(7)">
+            Higienização do Lixo
+        </div>
+  <div class="card" onclick="mostrarConteudo(8)">
+            Destinação dos Metais
+        </div>
+
+	<div class="card" onclick="mostrarConteudo(9)">
+            Atitudes Sustentáveis
+        </div>
+
+</div>
+
+    <div id="conteudoExtra">
+
+        <h2>Selecione um tema acima</h2>
+
+    </div>
+
+</section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
