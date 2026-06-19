@@ -11,7 +11,7 @@ body {
     flex-direction: column;
     align-items: center;
     background: linear-gradient(135deg, #4CAF50, #81C784);
-    background-image: url("rainne.jpg");
+    background-image: url("imagens/rainne.jpg");
     background-size: 100%;
     background-position: fixed;
 }
