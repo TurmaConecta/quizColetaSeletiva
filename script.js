@@ -149,6 +149,48 @@ const relatorioErros = document.getElementById("relatorioErros");
 
 // --- ANIMAÇÕES INICIAIS E SCROLLTRIGGER ---
 window.addEventListener("DOMContentLoaded", () => {
+
+    mostrarConteudo(0, false);
+
+    // Entrada da Central de Estudos
+    const tlEstudos = gsap.timeline({
+        scrollTrigger: {
+            trigger: "#estudos",
+            start: "top 75%",
+            toggleActions: "play none none reverse"
+        }
+    });
+
+    tlEstudos
+        .from(".estudos-box", { opacity: 0, y: 50, duration: 0.65, ease: "power3.out" })
+        .from(".estudos-menu .card", {
+            opacity: 0,
+            x: -16,
+            stagger: 0.04,
+            duration: 0.35,
+            ease: "power2.out",
+            clearProps: "transform"
+        }, "-=0.35")
+        .from("#conteudoExtra", { opacity: 0, y: 20, duration: 0.45 }, "-=0.3");
+
+    // Entrada da seção Sobre Nós
+    const tlSobre = gsap.timeline({
+        scrollTrigger: {
+            trigger: "#sobre",
+            start: "top 75%",
+            toggleActions: "play none none reverse"
+        }
+    });
+
+    tlSobre
+        .from(".sobre-box", { opacity: 0, y: 50, duration: 0.65, ease: "power3.out" })
+        .from(".sobre-item", {
+            opacity: 0,
+            y: 25,
+            stagger: 0.12,
+            duration: 0.45,
+            ease: "power2.out"
+        }, "-=0.3");
     // 1. Entrada sequencial da tela inicial
     const tlInicio = gsap.timeline({ defaults: { ease: "power3.out" } });
     tlInicio
@@ -430,29 +472,78 @@ function reiniciarQuiz() {
     trocarTela(telaFinal, telaInicial);
 }
 
-// --- CENTRAL DE ESTUDOS ---
-function mostrarConteudo(indice) {
-    const conteudo = document.getElementById("conteudoExtra");
-    const cards = document.querySelectorAll(".card");
+let temaAtual = 0;
 
-    cards.forEach(c => c.classList.remove("ativo"));
-    cards[indice].classList.add("ativo");
+const estiloTemas = [
+    { label: "Conceito", cor: "#4ec591", texto: "#ffffff" },
+    { label: "Papel e Papelão", cor: "#1976d2", texto: "#ffffff" },
+    { label: "Vidro", cor: "#2e7d32", texto: "#ffffff" },
+    { label: "Plástico", cor: "#d32f2f", texto: "#ffffff" },
+    { label: "Metal", cor: "#eab308", texto: "#0a253a" },
+    { label: "Classificação", cor: "#0288d1", texto: "#ffffff" },
+    { label: "Impacto", cor: "#4ec591", texto: "#ffffff" },
+    { label: "Boas Práticas", cor: "#00897b", texto: "#ffffff" },
+    { label: "Metal", cor: "#eab308", texto: "#0a253a" },
+    { label: "Dia a Dia", cor: "#f37c3e", texto: "#ffffff" }
+];
 
-    gsap.killTweensOf(conteudo);
-    gsap.to(conteudo, {
+function mostrarConteudo(indice, animar = true) {
+    temaAtual = indice;
+
+    const painel = document.getElementById("conteudoExtra");
+    const corpo = document.getElementById("conteudoAnimado");
+    const badge = document.getElementById("temaBadge");
+    const contador = document.getElementById("temaContador");
+    const titulo = document.getElementById("temaTitulo");
+    const texto = document.getElementById("temaTexto");
+    const btnAnterior = document.getElementById("btnTemaAnterior");
+    const btnProximo = document.getElementById("btnTemaProximo");
+    const cards = document.querySelectorAll(".estudos-menu .card");
+
+    const estilo = estiloTemas[indice];
+
+    painel.style.setProperty("--cor-tema", estilo.cor);
+    painel.style.setProperty("--cor-texto-badge", estilo.texto);
+
+    cards.forEach((card, i) => {
+        card.classList.toggle("ativo", i === indice);
+        card.style.setProperty("--cor-tema", estilo.cor);
+    });
+
+    btnAnterior.disabled = indice === 0;
+    btnProximo.disabled = indice === conteudos.length - 1;
+
+    const atualizarTextos = () => {
+        badge.textContent = estilo.label;
+        contador.textContent = `Tema ${indice + 1} de ${conteudos.length}`;
+        titulo.textContent = conteudos[indice].titulo;
+        texto.textContent = conteudos[indice].texto.trim();
+    };
+
+    if (!animar) {
+        atualizarTextos();
+        return;
+    }
+
+    gsap.killTweensOf(corpo);
+    gsap.to(corpo, {
         opacity: 0,
-        y: 10,
-        duration: 0.18,
+        y: 8,
+        duration: 0.16,
         onComplete: () => {
-            conteudo.innerHTML = `
-                <h3>${conteudos[indice].titulo}</h3>
-                <p>${conteudos[indice].texto}</p>
-            `;
+            atualizarTextos();
             gsap.fromTo(
-                conteudo,
-                { opacity: 0, y: -10 },
-                { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }
+                corpo,
+                { opacity: 0, y: -8 },
+                { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }
             );
         }
     });
+}
+
+function mudarTema(direcao) {
+    const proximo = temaAtual + direcao;
+    if (proximo >= 0 && proximo < conteudos.length) {
+        mostrarConteudo(proximo);
+    }
 }
