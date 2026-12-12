@@ -25,7 +25,6 @@ const perguntas = [
         explicacao: "O vidro é descartado na lixeira verde."
     },
     {
-        // Dica: todas as opções abaixo são recicláveis; considere ajustar as incorretas.
         pergunta: "Qual destes materiais é reciclável?",
         alternativas: ["A) Metal", "B) Vidro", "C) Papel", "D) Plástico"],
         correta: 0,
@@ -127,12 +126,26 @@ const conteudos = [
     }
 ];
 
+const estiloTemas = [
+    { label: "Conceito", cor: "#4ec591", texto: "#ffffff" },
+    { label: "Papel e Papelão", cor: "#1976d2", texto: "#ffffff" },
+    { label: "Vidro", cor: "#2e7d32", texto: "#ffffff" },
+    { label: "Plástico", cor: "#d32f2f", texto: "#ffffff" },
+    { label: "Metal", cor: "#eab308", texto: "#0a253a" },
+    { label: "Classificação", cor: "#0288d1", texto: "#ffffff" },
+    { label: "Impacto", cor: "#4ec591", texto: "#ffffff" },
+    { label: "Boas Práticas", cor: "#00897b", texto: "#ffffff" },
+    { label: "Metal", cor: "#eab308", texto: "#0a253a" },
+    { label: "Dia a Dia", cor: "#f37c3e", texto: "#ffffff" }
+];
+
 let perguntaAtual = 0;
 let pontos = 0;
 let tempo = 0;
 let intervalo;
 let erros = [];
 let respondendo = false;
+let temaAtual = 0;
 
 // ELEMENTOS
 const telaInicial = document.getElementById("telaInicial");
@@ -147,12 +160,20 @@ const resultadoElemento = document.getElementById("resultado");
 const cronometro = document.getElementById("cronometro");
 const relatorioErros = document.getElementById("relatorioErros");
 
-// --- ANIMAÇÕES INICIAIS E SCROLLTRIGGER ---
+// --- INICIALIZAÇÃO, NAVBAR E SCROLLTRIGGER ---
 window.addEventListener("DOMContentLoaded", () => {
-
+    // Carrega o primeiro tema já visível no painel
     mostrarConteudo(0, false);
 
-    // Entrada da Central de Estudos
+    // 1. Entrada sequencial da tela inicial
+    const tlInicio = gsap.timeline({ defaults: { ease: "power3.out" } });
+    tlInicio
+        .from("#telaInicial", { opacity: 0, y: 40, scale: 0.96, duration: 0.7 })
+        .from("#telaInicial h1", { opacity: 0, y: 20, duration: 0.5 }, "-=0.35")
+        .from("#telaInicial p", { opacity: 0, y: 15, duration: 0.45 }, "-=0.3")
+        .from("#telaInicial button", { opacity: 0, scale: 0.85, duration: 0.4, ease: "back.out(1.7)" }, "-=0.2");
+
+    // 2. Entrada da Central de Estudos
     const tlEstudos = gsap.timeline({
         scrollTrigger: {
             trigger: "#estudos",
@@ -173,7 +194,7 @@ window.addEventListener("DOMContentLoaded", () => {
         }, "-=0.35")
         .from("#conteudoExtra", { opacity: 0, y: 20, duration: 0.45 }, "-=0.3");
 
-    // Entrada da seção Sobre Nós
+    // 3. Entrada da seção Sobre Nós
     const tlSobre = gsap.timeline({
         scrollTrigger: {
             trigger: "#sobre",
@@ -190,49 +211,15 @@ window.addEventListener("DOMContentLoaded", () => {
             stagger: 0.12,
             duration: 0.45,
             ease: "power2.out"
-        }, "-=0.3");
-    // 1. Entrada sequencial da tela inicial
-    const tlInicio = gsap.timeline({ defaults: { ease: "power3.out" } });
-    tlInicio
-        .from("#telaInicial", { opacity: 0, y: 40, scale: 0.96, duration: 0.7 })
-        .from("#telaInicial h1", { opacity: 0, y: 20, duration: 0.5 }, "-=0.35")
-        .from("#telaInicial p", { opacity: 0, y: 15, duration: 0.45 }, "-=0.3")
-        .from("#telaInicial button", { opacity: 0, scale: 0.85, duration: 0.4, ease: "back.out(1.7)" }, "-=0.2");
-
-    // 2. Seção Central de Estudos ativada ao rolar a página
-    const tlEstudos = gsap.timeline({
-        scrollTrigger: {
-            trigger: "#estudos",
-            start: "top 80%",
-            toggleActions: "play none none reverse"
-        }
-    });
-
-    tlEstudos
-        .from("#estudos", { opacity: 0, y: 60, duration: 0.7, ease: "power3.out" })
-        .from("#estudos h1, #subtitulo", { opacity: 0, y: 20, stagger: 0.12, duration: 0.5 }, "-=0.4")
-        .from(".card", {
+        }, "-=0.3")
+        .from(".sobre-box .btn-oficial", {
             opacity: 0,
-            y: 25,
-            scale: 0.9,
-            stagger: 0.06,
-            duration: 0.4,
-            ease: "back.out(1.4)"
-        }, "-=0.25")
-        .from("#conteudoExtra", { opacity: 0, y: 20, duration: 0.45 }, "-=0.2");
+            scale: 0.92,
+            duration: 0.35,
+            ease: "back.out(1.5)"
+        }, "-=0.2");
 
-    // 3. Efeito hover nos cards controlado pelo GSAP (sem conflito com ScrollTrigger)
-    document.querySelectorAll(".card").forEach(card => {
-        card.addEventListener("mouseenter", () => {
-            gsap.to(card, { scale: 1.06, duration: 0.2, ease: "power2.out" });
-        });
-        card.addEventListener("mouseleave", () => {
-            gsap.to(card, { scale: 1, duration: 0.2, ease: "power2.out" });
-        });
-    });
-});
-
-// 4. Sombra e compactação da navbar ao rolar
+    // 4. Sombra e compactação da navbar ao rolar
     const navbar = document.getElementById("navbar");
     ScrollTrigger.create({
         start: "top -30",
@@ -276,28 +263,14 @@ window.addEventListener("DOMContentLoaded", () => {
             onEnterBack: () => ativarLink(id)
         });
     });
+});
 
-    // 7. Entrada da seção Sobre Nós com ScrollTrigger
-    const tlSobre = gsap.timeline({
-        scrollTrigger: {
-            trigger: "#sobre",
-            start: "top 80%",
-            toggleActions: "play none none reverse"
-        }
-    });
+// Recalcula posições após carregar fontes e imagens
+window.addEventListener("load", () => {
+    ScrollTrigger.refresh();
+});
 
-    tlSobre
-        .from("#sobre", { opacity: 0, y: 50, duration: 0.65, ease: "power3.out" })
-        .from(".sobre-item", {
-            opacity: 0,
-            y: 25,
-            stagger: 0.12,
-            duration: 0.45,
-            ease: "power2.out"
-        }, "-=0.3")
-        .from(".sobre-cta", { opacity: 0, scale: 0.92, duration: 0.35, ease: "back.out(1.5)" }, "-=0.2");
-
-// Helper para trocar telas com fade + slide
+// Helper para trocar telas do quiz
 function trocarTela(telaSair, telaEntrar, aoEntrar) {
     gsap.to(telaSair, {
         opacity: 0,
@@ -361,7 +334,6 @@ function mostrarPergunta() {
         alternativasElemento.appendChild(botao);
     });
 
-    // Animação da pergunta e das alternativas em cascata
     gsap.fromTo(
         perguntaElemento,
         { opacity: 0, x: 25 },
@@ -393,7 +365,6 @@ function verificarResposta(respostaSelecionada, botaoClicado) {
             explicacao: atual.explicacao
         });
         botaoClicado.classList.add("btn-errada");
-        // Tremida horizontal ao errar
         gsap.to(botaoClicado, { x: 8, duration: 0.06, repeat: 5, yoyo: true, clearProps: "x" });
     }
 
@@ -420,7 +391,6 @@ function finalizarQuiz() {
             <strong>Tempo:</strong> ${tempo} segundos
         `;
 
-        // Contador animado da pontuação
         const contador = { valor: 0 };
         gsap.to(contador, {
             valor: pontos,
@@ -472,21 +442,7 @@ function reiniciarQuiz() {
     trocarTela(telaFinal, telaInicial);
 }
 
-let temaAtual = 0;
-
-const estiloTemas = [
-    { label: "Conceito", cor: "#4ec591", texto: "#ffffff" },
-    { label: "Papel e Papelão", cor: "#1976d2", texto: "#ffffff" },
-    { label: "Vidro", cor: "#2e7d32", texto: "#ffffff" },
-    { label: "Plástico", cor: "#d32f2f", texto: "#ffffff" },
-    { label: "Metal", cor: "#eab308", texto: "#0a253a" },
-    { label: "Classificação", cor: "#0288d1", texto: "#ffffff" },
-    { label: "Impacto", cor: "#4ec591", texto: "#ffffff" },
-    { label: "Boas Práticas", cor: "#00897b", texto: "#ffffff" },
-    { label: "Metal", cor: "#eab308", texto: "#0a253a" },
-    { label: "Dia a Dia", cor: "#f37c3e", texto: "#ffffff" }
-];
-
+// --- CENTRAL DE ESTUDOS ---
 function mostrarConteudo(indice, animar = true) {
     temaAtual = indice;
 
