@@ -10,6 +10,71 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
+    <header class="navbar" id="navbar">
+    <div class="navbar-container">
+        <!-- Logo que leva ao site oficial -->
+        <a
+            href="https://instituto.cejam.org.br"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="navbar-logo"
+            aria-label="Ir para o site oficial do Instituto CEJAM"
+        >
+            <img src="imagens/institutocejam-logo.png" alt="Instituto CEJAM">
+        </a>
+
+        <!-- Links centrais -->
+        <nav class="navbar-links" id="navbarLinks" aria-label="Navegação principal">
+            <a href="#QuizArea" class="nav-link ativo" data-section="QuizArea">Quiz</a>
+            <a href="#estudos" class="nav-link" data-section="estudos">Central de Estudos</a>
+            <a href="#sobre" class="nav-link" data-section="sobre">Sobre Nós</a>
+
+            <!-- Visível apenas no menu mobile -->
+            <a
+                href="https://instituto.cejam.org.br"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-oficial btn-oficial-mobile"
+            >
+                Site Oficial
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+            </a>
+        </nav>
+
+        <!-- Botão direito (desktop) -->
+        <div class="navbar-acoes">
+            <a
+                href="https://instituto.cejam.org.br"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-oficial"
+            >
+                Site Oficial
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Abrir menu de navegação"
+                aria-expanded="false"
+                aria-controls="navbarLinks"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+</header>
     <section id="QuizArea">
         <!-- TELA INICIAL -->
         <div id="telaInicial">
