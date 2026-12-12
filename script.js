@@ -1,3 +1,5 @@
+gsap.registerPlugin(ScrollTrigger);
+
 const perguntas = [
     {
         pergunta: "O que é coleta seletiva?",
@@ -12,25 +14,26 @@ const perguntas = [
     },
     {
         pergunta: "Qual cor da lixeira é geralmente usada para papel?",
-        alternativas: ["A) Vermelho","B) Verde","C) Azul","D) Amarelo"],
+        alternativas: ["A) Vermelho", "B) Verde", "C) Azul", "D) Amarelo"],
         correta: 2,
         explicacao: "A cor azul é usada para papel."
     },
     {
         pergunta: "Em qual lixeira devem ser descartadas garrafas de vidro?",
-        alternativas: ["A) Azul","B) Vermelha","C) Amarela","D) Verde"],
+        alternativas: ["A) Azul", "B) Vermelha", "C) Amarela", "D) Verde"],
         correta: 3,
         explicacao: "O vidro é descartado na lixeira verde."
     },
     {
+        // Dica: todas as opções abaixo são recicláveis; considere ajustar as incorretas.
         pergunta: "Qual destes materiais é reciclável?",
-        alternativas: ["A) Metal","B) Vidro","C) Papel","D) Plástico"],
+        alternativas: ["A) Metal", "B) Vidro", "C) Papel", "D) Plástico"],
         correta: 0,
         explicacao: "Metais são recicláveis."
     },
     {
         pergunta: "A lixeira vermelha é destinada a:",
-        alternativas: ["A) Metal","B) Vidro","C) Plástico","D) Papel"],
+        alternativas: ["A) Metal", "B) Vidro", "C) Plástico", "D) Papel"],
         correta: 2,
         explicacao: "Plástico vai na lixeira vermelha."
     },
@@ -47,7 +50,7 @@ const perguntas = [
     },
     {
         pergunta: "Em qual lixeira devem ser colocadas latinhas de alumínio?",
-        alternativas: ["A) Verde","B) Azul","C) Amarela","D) Vermelha"],
+        alternativas: ["A) Verde", "B) Azul", "C) Amarela", "D) Vermelha"],
         correta: 2,
         explicacao: "Latinhas vão na amarela."
     },
@@ -64,7 +67,7 @@ const perguntas = [
     },
     {
         pergunta: "Qual material deve ser descartado na lixeira amarela?",
-        alternativas: ["A) Metal","B) Vidro","C) Papel","D) Plástico"],
+        alternativas: ["A) Metal", "B) Vidro", "C) Papel", "D) Plástico"],
         correta: 0,
         explicacao: "Amarela é para metais."
     },
@@ -81,11 +84,55 @@ const perguntas = [
     }
 ];
 
+const conteudos = [
+    {
+        titulo: "Coleta Seletiva",
+        texto: "A coleta seletiva é o processo de separação e recolhimento dos resíduos descartados por nós, de acordo com a sua composição (orgânicos e recicláveis). Em vez de misturar tudo, separamos o que pode ser reaproveitado. Isso evita o esgotamento de recursos naturais e reduz o volume de lixo acumulado em aterros sanitários."
+    },
+    {
+        titulo: "Lixeira Azul",
+        texto: "A lixeira azul é destinada exclusivamente ao descarte de papéis e papelões. Exemplos comuns incluem cadernos velhos, caixas de embalagens, folhas impressas, jornais e revistas. Atenção: papéis sujos de gordura (como caixas de pizza), fitas adesivas, papel higiênico e guardanapos usados não devem ser jogados aqui, pois contaminam o processo."
+    },
+    {
+        titulo: "Lixeira Verde",
+        texto: "O vidro deve ser descartado na lixeira verde. É um dos materiais mais fantásticos para a reciclagem, pois pode ser 100% reutilizado infinitas vezes sem perder a qualidade. Podem ser descartados copos, garrafas, potes de conserva e frascos de perfume. Lembre-se: espelhos, cerâmicas, porcelanas e lâmpadas não entram nessa categoria."
+    },
+    {
+        titulo: "Lixeira Vermelha",
+        texto: "Reservada para plásticos em geral. É onde você deve descartar garrafas PET, embalagens de produtos de limpeza, sacolas de supermercado, potes de alimentos e tampinhas. O plástico demora centenas de anos para se decompor na natureza, tornando a sua reciclagem essencial para proteger a fauna e a flora do planeta."
+    },
+    {
+        titulo: "Lixeira Amarela",
+        texto: "A cor amarela serve para identificar o descarte de metais ferrosos e não-ferrosos. O maior exemplo prático no nosso dia a dia são as latinhas de alumínio de refrigerante e suco. O alumínio tem um alto valor comercial de reciclagem e o processo consome apenas 5% da energia que seria necessária para produzir alumínio do zero."
+    },
+    {
+        titulo: "Materiais Recicláveis",
+        texto: "São materiais que, após o uso, podem ser transformados em novos produtos através de processos industriais ou artesanais. Os quatro principais tipos são: metal, vidro, papel e plástico. Ao reciclar, reduzimos a extração de matérias-primas da natureza, economizamos água e gastamos muito menos energia elétrica na produção."
+    },
+    {
+        titulo: "Benefícios da Reciclagem",
+        texto: "Reciclar traz vantagens econômicas, sociais e ambientais. Ela diminui drasticamente a poluição do solo, do ar e da água. Além disso, a cadeia de reciclagem gera milhares de empregos e renda para catadores e cooperativas de materiais recicláveis, movimentando a economia sustentável."
+    },
+    {
+        titulo: "Higienização do Lixo",
+        texto: "Antes de jogar qualquer embalagem na lixeira reciclável, é fundamental remover o excesso de resíduos de alimentos ou líquidos (dar uma rápida lavada ou passar um papel). Embalagens muito sujas atraem animais vetores de doenças, geram mau cheiro e podem estragar papéis e papelões que estão limpos no mesmo cesto."
+    },
+    {
+        titulo: "Destinação dos Metais",
+        texto: "Todos os objetos feitos de metal (como pregos, parafusos, panelas velhas sem cabo e latas de conserva) vão para a lixeira amarela. Na indústria de reciclagem, esses materiais são fundidos em altíssimas temperaturas e transformados em novas chapas metálicas prontas para virar novos produtos, economizando minério de ferro e bauxita."
+    },
+    {
+        titulo: "Atitudes Sustentáveis",
+        texto: "Preservar o meio ambiente depende de pequenos hábitos diários. Misturar todo o lixo anula a chance de reaproveitamento. A melhor atitude é praticar a separação correta em casa, reduzir o consumo de itens descartáveis de uso único (como copos de plástico) e apoiar a coleta seletiva do seu bairro ou condomínio."
+    }
+];
+
 let perguntaAtual = 0;
 let pontos = 0;
 let tempo = 0;
 let intervalo;
 let erros = [];
+let respondendo = false;
 
 // ELEMENTOS
 const telaInicial = document.getElementById("telaInicial");
@@ -94,236 +141,253 @@ const telaFinal = document.getElementById("telaFinal");
 
 const perguntaElemento = document.getElementById("pergunta");
 const alternativasElemento = document.getElementById("alternativas");
-
 const contadorPergunta = document.getElementById("contadorPergunta");
 const barraProgresso = document.getElementById("barraProgresso");
-
 const resultadoElemento = document.getElementById("resultado");
 const cronometro = document.getElementById("cronometro");
 const relatorioErros = document.getElementById("relatorioErros");
 
-function iniciarQuiz() {
+// --- ANIMAÇÕES INICIAIS E SCROLLTRIGGER ---
+window.addEventListener("DOMContentLoaded", () => {
+    // 1. Entrada sequencial da tela inicial
+    const tlInicio = gsap.timeline({ defaults: { ease: "power3.out" } });
+    tlInicio
+        .from("#telaInicial", { opacity: 0, y: 40, scale: 0.96, duration: 0.7 })
+        .from("#telaInicial h1", { opacity: 0, y: 20, duration: 0.5 }, "-=0.35")
+        .from("#telaInicial p", { opacity: 0, y: 15, duration: 0.45 }, "-=0.3")
+        .from("#telaInicial button", { opacity: 0, scale: 0.85, duration: 0.4, ease: "back.out(1.7)" }, "-=0.2");
 
+    // 2. Seção Central de Estudos ativada ao rolar a página
+    const tlEstudos = gsap.timeline({
+        scrollTrigger: {
+            trigger: "#estudos",
+            start: "top 80%",
+            toggleActions: "play none none reverse"
+        }
+    });
+
+    tlEstudos
+        .from("#estudos", { opacity: 0, y: 60, duration: 0.7, ease: "power3.out" })
+        .from("#estudos h1, #subtitulo", { opacity: 0, y: 20, stagger: 0.12, duration: 0.5 }, "-=0.4")
+        .from(".card", {
+            opacity: 0,
+            y: 25,
+            scale: 0.9,
+            stagger: 0.06,
+            duration: 0.4,
+            ease: "back.out(1.4)"
+        }, "-=0.25")
+        .from("#conteudoExtra", { opacity: 0, y: 20, duration: 0.45 }, "-=0.2");
+
+    // 3. Efeito hover nos cards controlado pelo GSAP (sem conflito com ScrollTrigger)
+    document.querySelectorAll(".card").forEach(card => {
+        card.addEventListener("mouseenter", () => {
+            gsap.to(card, { scale: 1.06, duration: 0.2, ease: "power2.out" });
+        });
+        card.addEventListener("mouseleave", () => {
+            gsap.to(card, { scale: 1, duration: 0.2, ease: "power2.out" });
+        });
+    });
+});
+
+// Helper para trocar telas com fade + slide
+function trocarTela(telaSair, telaEntrar, aoEntrar) {
+    gsap.to(telaSair, {
+        opacity: 0,
+        y: -25,
+        duration: 0.3,
+        ease: "power2.in",
+        onComplete: () => {
+            telaSair.style.display = "none";
+            telaEntrar.style.display = "block";
+
+            if (aoEntrar) aoEntrar();
+
+            gsap.fromTo(
+                telaEntrar,
+                { opacity: 0, y: 30, scale: 0.97 },
+                { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }
+            );
+            ScrollTrigger.refresh();
+        }
+    });
+}
+
+// --- LÓGICA DO QUIZ ---
+function iniciarQuiz() {
     perguntaAtual = 0;
     pontos = 0;
     tempo = 0;
     erros = [];
+    respondendo = false;
 
-    barraProgresso.style.width = "0%";
+    gsap.set(barraProgresso, { width: "0%" });
     relatorioErros.innerHTML = "";
-
     cronometro.textContent = "Tempo: 0s";
 
-    telaInicial.style.display = "none";
-    telaFinal.style.display = "none";
-    telaQuiz.style.display = "block";
-
+    clearInterval(intervalo);
     intervalo = setInterval(() => {
         tempo++;
         cronometro.textContent = `Tempo: ${tempo}s`;
     }, 1000);
 
-    mostrarPergunta();
+    const telaAtiva = telaFinal.style.display === "block" ? telaFinal : telaInicial;
+    trocarTela(telaAtiva, telaQuiz, mostrarPergunta);
 }
 
 function mostrarPergunta() {
-
+    respondendo = false;
     alternativasElemento.innerHTML = "";
 
-    contadorPergunta.textContent =
-        `Pergunta ${perguntaAtual + 1} de ${perguntas.length}`;
+    contadorPergunta.textContent = `Pergunta ${perguntaAtual + 1} de ${perguntas.length}`;
 
-    let progresso =
-        (perguntaAtual / perguntas.length) * 100;
-
-    barraProgresso.style.width = progresso + "%";
+    const progresso = (perguntaAtual / perguntas.length) * 100;
+    gsap.to(barraProgresso, { width: `${progresso}%`, duration: 0.45, ease: "power2.out" });
 
     const atual = perguntas[perguntaAtual];
-
     perguntaElemento.textContent = atual.pergunta;
 
     atual.alternativas.forEach((alt, indice) => {
         const botao = document.createElement("button");
         botao.textContent = alt;
-
-        botao.onclick = () => verificarResposta(indice);
-
+        botao.onclick = () => verificarResposta(indice, botao);
         alternativasElemento.appendChild(botao);
     });
+
+    // Animação da pergunta e das alternativas em cascata
+    gsap.fromTo(
+        perguntaElemento,
+        { opacity: 0, x: 25 },
+        { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" }
+    );
+
+    gsap.fromTo(
+        "#alternativas button",
+        { opacity: 0, y: 15 },
+        { opacity: 1, y: 0, duration: 0.3, stagger: 0.06, ease: "power2.out" }
+    );
 }
 
-function verificarResposta(respostaSelecionada) {
+function verificarResposta(respostaSelecionada, botaoClicado) {
+    if (respondendo) return;
+    respondendo = true;
 
     const atual = perguntas[perguntaAtual];
+    const acertou = respostaSelecionada === atual.correta;
 
-    if (respostaSelecionada === atual.correta) {
+    if (acertou) {
         pontos++;
+        botaoClicado.classList.add("btn-correta");
+        gsap.fromTo(botaoClicado, { scale: 1 }, { scale: 1.03, yoyo: true, repeat: 1, duration: 0.15 });
     } else {
         erros.push({
             pergunta: atual.pergunta,
             respostaCorreta: atual.alternativas[atual.correta],
             explicacao: atual.explicacao
         });
+        botaoClicado.classList.add("btn-errada");
+        // Tremida horizontal ao errar
+        gsap.to(botaoClicado, { x: 8, duration: 0.06, repeat: 5, yoyo: true, clearProps: "x" });
     }
 
-    perguntaAtual++;
-
-    if (perguntaAtual < perguntas.length) {
-        mostrarPergunta();
-    } else {
-        finalizarQuiz();
-    }
+    setTimeout(() => {
+        perguntaAtual++;
+        if (perguntaAtual < perguntas.length) {
+            mostrarPergunta();
+        } else {
+            finalizarQuiz();
+        }
+    }, 550);
 }
 
 function finalizarQuiz() {
-
     clearInterval(intervalo);
+    gsap.to(barraProgresso, { width: "100%", duration: 0.35 });
 
-    barraProgresso.style.width = "100%";
+    trocarTela(telaQuiz, telaFinal, () => {
+        telaFinal.scrollTop = 0;
 
-    telaQuiz.style.display = "none";
-    telaFinal.style.display = "block";
+        resultadoElemento.innerHTML = `
+            <strong>Pontuação:</strong> <span id="placarAnimado">0</span>/${perguntas.length}
+            <br><br>
+            <strong>Tempo:</strong> ${tempo} segundos
+        `;
 
-    resultadoElemento.innerHTML = `
-        <strong>Pontuação:</strong> ${pontos}/${perguntas.length}
-        <br><br>
-        <strong>Tempo:</strong> ${tempo} segundos
-    `;
-
-    relatorioErros.innerHTML = "";
-
-    if (erros.length > 0) {
-
-        relatorioErros.innerHTML += "<h2>Questões que você errou:</h2>";
-
-        erros.forEach(erro => {
-            relatorioErros.innerHTML += `
-                <div class="erro">
-                    <h3>${erro.pergunta}</h3>
-                    <p><strong>Resposta correta:</strong> ${erro.respostaCorreta}</p>
-                    <p><strong>Explicação:</strong> ${erro.explicacao}</p>
-                </div>
-            `;
+        // Contador animado da pontuação
+        const contador = { valor: 0 };
+        gsap.to(contador, {
+            valor: pontos,
+            duration: 0.9,
+            ease: "power2.out",
+            onUpdate: () => {
+                document.getElementById("placarAnimado").textContent = Math.round(contador.valor);
+            }
         });
 
-    } else {
-        relatorioErros.innerHTML = `
-            <h2>🎉 Parabéns! Você acertou todas as questões!</h2>
-        `;
-    }
+        relatorioErros.innerHTML = "";
+        if (erros.length > 0) {
+            relatorioErros.innerHTML = "<h2>Questões que você errou:</h2>";
+            erros.forEach(erro => {
+                relatorioErros.innerHTML += `
+                    <div class="erro">
+                        <h3>${erro.pergunta}</h3>
+                        <p><strong>Resposta correta:</strong> ${erro.respostaCorreta}</p>
+                        <p><strong>Explicação:</strong> ${erro.explicacao}</p>
+                    </div>
+                `;
+            });
+
+            gsap.fromTo(
+                ".erro",
+                { opacity: 0, x: -20 },
+                { opacity: 1, x: 0, stagger: 0.1, duration: 0.4, delay: 0.25, ease: "power2.out" }
+            );
+        } else {
+            relatorioErros.innerHTML = "<h2>🎉 Parabéns! Você acertou todas as questões!</h2>";
+            gsap.fromTo(
+                "#relatorioErros h2",
+                { opacity: 0, scale: 0.8 },
+                { opacity: 1, scale: 1, duration: 0.5, delay: 0.2, ease: "back.out(1.7)" }
+            );
+        }
+    });
 }
 
 function reiniciarQuiz() {
-
     clearInterval(intervalo);
-
     perguntaAtual = 0;
     pontos = 0;
     tempo = 0;
     erros = [];
+    respondendo = false;
 
-    barraProgresso.style.width = "0%";
-
-    telaFinal.style.display = "none";
-    telaQuiz.style.display = "none";
-    telaInicial.style.display = "block";
+    gsap.set(barraProgresso, { width: "0%" });
+    trocarTela(telaFinal, telaInicial);
 }
 
-const conteudos = [
+// --- CENTRAL DE ESTUDOS ---
+function mostrarConteudo(indice) {
+    const conteudo = document.getElementById("conteudoExtra");
+    const cards = document.querySelectorAll(".card");
 
-{
-titulo: "Coleta Seletiva",	
-texto: `
-A coleta seletiva é o processo de separação e recolhimento dos resíduos descartados por nós, de acordo com a sua composição (orgânicos e recicláveis). Em vez de misturar tudo, separamos o que pode ser reaproveitado. Isso evita o esgotamento de recursos naturais e reduz o volume de lixo acumulado em aterros sanitários.
+    cards.forEach(c => c.classList.remove("ativo"));
+    cards[indice].classList.add("ativo");
 
-`
-},
-
-{
-titulo: "Lixeira Azul",
-texto: `
-A lixeira azul é destinada exclusivamente ao descarte de papéis e papelões. Exemplos comuns incluem cadernos velhos, caixas de embalagens, folhas impressas, jornais e revistas. Atenção: papéis sujos de gordura (como caixas de pizza), fitas adesivas, papel higiênico e guardanapos usados não devem ser jogados aqui, pois contaminam o processo.
-
-`
-},
-
-{
-titulo: "Lixeira Verde",	
-texto: `
-O vidro deve ser descartado na lixeira verde. É um dos materiais mais fantásticos para a reciclagem, pois pode ser 100% reutilizado infinitas vezes sem perder a qualidade. Podem ser descartados copos, garrafas, potes de conserva e frascos de perfume. Lembre-se: espelhos, cerâmicas, porcelanas e lâmpadas não entram nessa categoria.
-
-`
-},
-
-{
-titulo: "Lixeira Vermelha",
-texto: `
-Reservada para plásticos em geral. É onde você deve descartar garrafas PET, embalagens de produtos de limpeza, sacolas de supermercado, potes de alimentos e tampinhas. O plástico demora centenas de anos para se decompor na natureza, tornando a sua reciclagem essencial para proteger a fauna e a flora do planeta.
-
-`
-
-},
-
-{
-titulo: "Lixeira Amarela",	
-texto: `
-A cor amarela serve para identificar o descarte de metais ferrosos e não-ferrosos. O maior exemplo prático no nosso dia a dia são as latinhas de alumínio de refrigerante e suco. O alumínio tem um alto valor comercial de reciclagem e o processo consome apenas 5% da energia que seria necessária para produzir alumínio do zero.
-
-`
-},
-
-{
-titulo: "Materiais Recicláveis",
-texto: `
-São materiais que, após o uso, podem ser transformados em novos produtos através de processos industriais ou artesanais. Os quatro principais tipos são: metal, vidro, papel e plástico. Ao reciclar, reduzimos a extração de matérias-primas da natureza, economizamos água e gastamos muito menos energia elétrica na produção.
-
-`
-},
-{
-titulo: "Benefícios da Reciclagem",	
-texto: `
-Reciclar traz vantagens econômicas, sociais e ambientais. Ela diminui drasticamente a poluição do solo, do ar e da água. Além disso, a cadeia de reciclagem gera milhares de empregos e renda para catadores e cooperativas de materiais recicláveis, movimentando a economia sustentável.
-
-`
-},
-
-{
-titulo: "Higienização do Lixo",
-texto: `
-Antes de jogar qualquer embalagem na lixeira reciclável, é fundamental remover o excesso de resíduos de alimentos ou líquidos (dar uma rápida lavada ou passar um papel). Embalagens muito sujas atraem animais vetores de doenças, geram mau cheiro e podem estragar papéis e papelões que estão limpos no mesmo cesto.
-
-`
-},
-{
-titulo: "Destinação dos Metais",	
-texto: `
-Todos os objetos feitos de metal (como pregos, parafusos, panelas velhas sem cabo e latas de conserva) vão para a lixeira amarela. Na indústria de reciclagem, esses materiais são fundidos em altíssimas temperaturas e transformados em novas chapas metálicas prontas para virar novos produtos, economizando minério de ferro e bauxita.
-
-`
-},
-
-{
-titulo: "Atitudes Sustentáveis",
-texto: `
-Preservar o meio ambiente depende de pequenos hábitos diários. Misturar todo o lixo anula a chance de reaproveitamento. A melhor atitude é praticar a separação correta em casa, reduzir o consumo de itens descartáveis de uso único (como copos de plástico) e apoiar a coleta seletiva do seu bairro ou condomínio.
-
-`
-},
-
-];
-
-function mostrarConteudo(indice){
-
-    const conteudo =
-        document.getElementById("conteudoExtra");
-
-    conteudo.innerHTML = `
-
-        <h3>${conteudos[indice].titulo}</h3>
-
-        <p>
-            ${conteudos[indice].texto.replace(/\n/g,"<br>")}
-        </p>
-
-    `;
+    gsap.killTweensOf(conteudo);
+    gsap.to(conteudo, {
+        opacity: 0,
+        y: 10,
+        duration: 0.18,
+        onComplete: () => {
+            conteudo.innerHTML = `
+                <h3>${conteudos[indice].titulo}</h3>
+                <p>${conteudos[indice].texto}</p>
+            `;
+            gsap.fromTo(
+                conteudo,
+                { opacity: 0, y: -10 },
+                { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }
+            );
+        }
+    });
 }
