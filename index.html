@@ -107,62 +107,92 @@
         </div>
     </section>
 
+    <!-- CENTRAL DE ESTUDOS -->
     <section id="estudos">
-        <h1>📚 Central de Estudos</h1>
-        <p id="subtitulo">
-            Role os conteúdos abaixo para aprender mais sobre os temas do quiz.
-        </p>
-    </section>
-        <div class="carrossel">
-            <div class="card" onclick="mostrarConteudo(0)">Coleta Seletiva</div>
-            <div class="card" onclick="mostrarConteudo(1)">Lixeira Azul</div>
-            <div class="card" onclick="mostrarConteudo(2)">Lixeira Verde</div>
-            <div class="card" onclick="mostrarConteudo(3)">Lixeira Vermelha</div>
-            <div class="card" onclick="mostrarConteudo(4)">Lixeira Amarela</div>
-            <div class="card" onclick="mostrarConteudo(5)">Materiais Recicláveis</div>
-            <div class="card" onclick="mostrarConteudo(6)">Benefícios da Reciclagem</div>
-            <div class="card" onclick="mostrarConteudo(7)">Higienização do Lixo</div>
-            <div class="card" onclick="mostrarConteudo(8)">Destinação dos Metais</div>
-            <div class="card" onclick="mostrarConteudo(9)">Atitudes Sustentáveis</div>
-        </div>
+        <div class="estudos-box">
+            <div class="estudos-header">
+                <span class="secao-tag">Material de Apoio</span>
+                <h2>📚 Central de Estudos</h2>
+                <p id="subtitulo">
+                    Escolha um tema na lista para revisar os principais conceitos antes de iniciar o quiz.
+                </p>
+            </div>
 
-        <div id="conteudoExtra">
-            <h2>Selecione um tema acima</h2>
+            <div class="estudos-layout">
+                <!-- Coluna esquerda: lista de temas -->
+                <div class="estudos-menu" role="tablist" aria-label="Temas de estudo">
+                    <button type="button" class="card ativo" onclick="mostrarConteudo(0)">01. Coleta Seletiva</button>
+                    <button type="button" class="card" onclick="mostrarConteudo(1)">02. Lixeira Azul</button>
+                    <button type="button" class="card" onclick="mostrarConteudo(2)">03. Lixeira Verde</button>
+                    <button type="button" class="card" onclick="mostrarConteudo(3)">04. Lixeira Vermelha</button>
+                    <button type="button" class="card" onclick="mostrarConteudo(4)">05. Lixeira Amarela</button>
+                    <button type="button" class="card" onclick="mostrarConteudo(5)">06. Materiais Recicláveis</button>
+                    <button type="button" class="card" onclick="mostrarConteudo(6)">07. Benefícios da Reciclagem</button>
+                    <button type="button" class="card" onclick="mostrarConteudo(7)">08. Higienização do Lixo</button>
+                    <button type="button" class="card" onclick="mostrarConteudo(8)">09. Destinação dos Metais</button>
+                    <button type="button" class="card" onclick="mostrarConteudo(9)">10. Atitudes Sustentáveis</button>
+                </div>
+
+                <!-- Coluna direita: painel de leitura -->
+                <div id="conteudoExtra" class="estudos-painel">
+                    <div class="painel-topo">
+                        <span id="temaBadge" class="tema-badge">Geral</span>
+                        <span id="temaContador" class="tema-contador">Tema 1 de 10</span>
+                    </div>
+
+                    <div id="conteudoAnimado" class="painel-corpo">
+                        <h3 id="temaTitulo">Coleta Seletiva</h3>
+                        <p id="temaTexto"></p>
+                    </div>
+
+                    <div class="painel-rodape">
+                        <button type="button" id="btnTemaAnterior" class="btn-nav-tema" onclick="mudarTema(-1)">
+                            ← Anterior
+                        </button>
+                        <button type="button" id="btnTemaProximo" class="btn-nav-tema" onclick="mudarTema(1)">
+                            Próximo →
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
-    
+
+    <!-- SOBRE NÓS -->
     <section id="sobre">
-    <span class="sobre-tag">Educação &amp; Sustentabilidade</span>
-    <h1>Sobre Nós</h1>
-    <p class="sobre-descricao">
-        Este projeto educativo foi desenvolvido em conjunto com os alunos do programa
-        <strong>Conecta</strong> para incentivar a conscientização ambiental e o descarte
-        correto de resíduos por meio da gamificação.
-    </p>
+        <div class="sobre-box">
+            <span class="secao-tag">Educação &amp; Sustentabilidade</span>
+            <h2>Sobre Nós</h2>
+            <p class="sobre-descricao">
+                Este projeto educativo foi desenvolvido em conjunto com os alunos do programa
+                <strong>Conecta</strong> para incentivar a conscientização ambiental e o descarte
+                correto de resíduos por meio da gamificação.
+            </p>
 
-    <div class="sobre-grid">
-        <div class="sobre-item">
-            <h3>Equipe do Projeto</h3>
-            <p>Elaborado por Marcos, João, Náthaly, Pedro e Raiane no Conecta.</p>
-        </div>
-        <div class="sobre-item">
-            <h3>Nosso Objetivo</h3>
-            <p>Transformar as regras da coleta seletiva em um conteúdo acessível, rápido de revisar e fácil de testar na prática.</p>
-        </div>
-        <div class="sobre-item">
-            <h3>Instituto CEJAM</h3>
-            <p>Conheça os programas sociais, iniciativas educativas e formas de apoiar a instituição no portal oficial.</p>
-        </div>
-    </div>
+            <div class="sobre-grid">
+                <div class="sobre-item">
+                    <h3>Equipe do Projeto</h3>
+                    <p>Elaborado por Marcos, João, Náthaly, Pedro e Raiane no Conecta.</p>
+                </div>
+                <div class="sobre-item">
+                    <h3>Nosso Objetivo</h3>
+                    <p>Transformar as regras da coleta seletiva em um conteúdo acessível, rápido de revisar e fácil de testar na prática.</p>
+                </div>
+                <div class="sobre-item">
+                    <h3>Instituto CEJAM</h3>
+                    <p>Conheça os programas sociais, iniciativas educativas e formas de apoiar a instituição no portal oficial.</p>
+                </div>
+            </div>
 
-    <a
-        href="https://instituto.cejam.org.br"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-oficial sobre-cta"
-    >
-        Acessar instituto.cejam.org.br
-    </a>
+            <a
+                href="https://instituto.cejam.org.br"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-oficial"
+            >
+                Acessar instituto.cejam.org.br
+            </a>
+        </div>
     </section>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
