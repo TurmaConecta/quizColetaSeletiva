@@ -190,6 +190,71 @@ window.addEventListener("DOMContentLoaded", () => {
     });
 });
 
+// 4. Sombra e compactação da navbar ao rolar
+    const navbar = document.getElementById("navbar");
+    ScrollTrigger.create({
+        start: "top -30",
+        onEnter: () => navbar.classList.add("scrolled"),
+        onLeaveBack: () => navbar.classList.remove("scrolled")
+    });
+
+    // 5. Menu mobile (hambúrguer)
+    const menuToggle = document.getElementById("menuToggle");
+    const navbarLinks = document.getElementById("navbarLinks");
+    const linksMenu = document.querySelectorAll(".nav-link");
+
+    menuToggle.addEventListener("click", () => {
+        const aberto = navbarLinks.classList.toggle("aberto");
+        menuToggle.classList.toggle("aberto", aberto);
+        menuToggle.setAttribute("aria-expanded", aberto);
+    });
+
+    linksMenu.forEach(link => {
+        link.addEventListener("click", () => {
+            navbarLinks.classList.remove("aberto");
+            menuToggle.classList.remove("aberto");
+            menuToggle.setAttribute("aria-expanded", "false");
+        });
+    });
+
+    // 6. ScrollSpy: destaca automaticamente a aba da seção visível
+    const secoes = ["QuizArea", "estudos", "sobre"];
+    const ativarLink = (id) => {
+        linksMenu.forEach(link => {
+            link.classList.toggle("ativo", link.dataset.section === id);
+        });
+    };
+
+    secoes.forEach(id => {
+        ScrollTrigger.create({
+            trigger: `#${id}`,
+            start: "top 45%",
+            end: "bottom 45%",
+            onEnter: () => ativarLink(id),
+            onEnterBack: () => ativarLink(id)
+        });
+    });
+
+    // 7. Entrada da seção Sobre Nós com ScrollTrigger
+    const tlSobre = gsap.timeline({
+        scrollTrigger: {
+            trigger: "#sobre",
+            start: "top 80%",
+            toggleActions: "play none none reverse"
+        }
+    });
+
+    tlSobre
+        .from("#sobre", { opacity: 0, y: 50, duration: 0.65, ease: "power3.out" })
+        .from(".sobre-item", {
+            opacity: 0,
+            y: 25,
+            stagger: 0.12,
+            duration: 0.45,
+            ease: "power2.out"
+        }, "-=0.3")
+        .from(".sobre-cta", { opacity: 0, scale: 0.92, duration: 0.35, ease: "back.out(1.5)" }, "-=0.2");
+
 // Helper para trocar telas com fade + slide
 function trocarTela(telaSair, telaEntrar, aoEntrar) {
     gsap.to(telaSair, {
