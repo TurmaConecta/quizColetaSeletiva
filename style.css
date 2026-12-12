@@ -484,9 +484,9 @@ button.btn-errada {
 
 #conteudoExtra {
     color: #1B5E20;
-    width: 100%;
+    width: 65%;
     background-color: #dbffdd;
-    margin-top: 15px;
+    margin: 15px;
     padding: 20px;
     border-radius: 16px;
     max-height: 300px;
